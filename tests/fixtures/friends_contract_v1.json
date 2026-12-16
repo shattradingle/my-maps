@@ -1,0 +1,343 @@
+{
+  "contract": "mymaps-friends/1",
+  "version": {
+    "server_header": "mymaps-friends/1",
+    "legacy_header": "mymaps/1",
+    "old_client": {
+      "header": "X-Client-Version",
+      "value": "mymaps-friends/0",
+      "contract": "mymaps-friends/1",
+      "request": {
+        "method": "POST",
+        "path": "/f/join"
+      },
+      "response": {
+        "status": 200
+      },
+      "rejected": false,
+      "expected_error": null,
+      "note": "No server-side version gate exists. The server identifies itself with the Server header mymaps-friends/1; an old client version is accepted today, so the shared fixture pins that accepted response rather than inventing a rejection."
+    }
+  },
+  "join": {
+    "request": {
+      "method": "POST",
+      "path": "/f/join",
+      "body": {
+        "invite_code": "OUTING1",
+        "name": "Guest1",
+        "emoji": "👋",
+        "color": "#2f7cf6",
+        "device_id": "contract-device-1"
+      }
+    },
+    "room_name": "Outing Contract Fixture",
+    "response": {
+      "ok": true,
+      "member_id": "fixture-member-1",
+      "member_token": "fixture-token-1",
+      "token": "fixture-token-1",
+      "invite_code": "OUTING1",
+      "room_id": "fixture-room-1",
+      "room_name": "Outing Contract Fixture"
+    },
+    "aliases": {
+      "member_token": "token",
+      "normalised_code": "invite_code"
+    },
+    "notes": "member_token is the field v2 clients read; token is an additive alias. invite_code is the server-normalised code."
+  },
+  "state": {
+    "request": {
+      "method": "GET",
+      "path": "/f/state"
+    },
+    "response": {
+      "ok": true,
+      "room": {
+        "id": "fixture-room-1",
+        "name": "Outing Contract Fixture"
+      },
+      "me_id": "fixture-member-1",
+      "members": [
+        {
+          "id": "fixture-member-1",
+          "name": "Guest1",
+          "emoji": "👋",
+          "color": "#2f7cf6",
+          "ghost_mode": false,
+          "status_text": "",
+          "battery_pct": 80,
+          "battery_updated_at": 1765818010,
+          "charging": 0,
+          "motion": "stationary",
+          "updated_at": 1765818010,
+          "arrived_at": null,
+          "place_name": "Soho Square",
+          "lat": 51.5152,
+          "lon": -0.1322,
+          "accuracy_m": 12.0,
+          "speed_mps": 0.0,
+          "heading": null,
+          "linkup_count": 0,
+          "trip": null
+        }
+      ],
+      "linkups": [],
+      "bumps": [],
+      "spots": [
+        {
+          "id": "fixture-meetup",
+          "room_id": "fixture-room-1",
+          "member_id": "fixture-member-1",
+          "name": "Soho Square Meetup",
+          "note": "Meet by the north gate",
+          "category": "meetup",
+          "lat": 51.5152,
+          "lon": -0.1322,
+          "created_at": 1765818000,
+          "creator_name": "Guest1",
+          "like_count": 0,
+          "liked": 0,
+          "deleted": 0
+        },
+        {
+          "id": "fixture-backup",
+          "room_id": "fixture-room-1",
+          "member_id": "fixture-member-1",
+          "name": "Tottenham Court Road Backup",
+          "note": "Backup spot if the square is packed",
+          "category": "backup",
+          "lat": 51.5164,
+          "lon": -0.1309,
+          "created_at": 1765818060,
+          "creator_name": "Guest1",
+          "like_count": 0,
+          "liked": 0,
+          "deleted": 0
+        }
+      ],
+      "recent_linkups": [],
+      "linkup_stats": {
+        "total_linkups": 0,
+        "total_minutes": 0,
+        "active_count": 0
+      },
+      "fog": {
+        "leaderboard": [],
+        "my_cells": [],
+        "group_cells": [],
+        "total_group_cells": 0,
+        "total_my_cells": 0,
+        "group_km2": 0.0,
+        "my_km2": 0.0,
+        "london_pct": 0.0,
+        "today_group_cells": 0,
+        "today_my_cells": 0
+      },
+      "geofences": [],
+      "place_events": [],
+      "checkins": []
+    },
+    "spot_fields": [
+      "id",
+      "room_id",
+      "member_id",
+      "name",
+      "note",
+      "category",
+      "lat",
+      "lon",
+      "created_at",
+      "creator_name",
+      "like_count",
+      "liked",
+      "deleted"
+    ],
+    "member_fields": [
+      "id",
+      "name",
+      "emoji",
+      "color",
+      "ghost_mode",
+      "status_text",
+      "battery_pct",
+      "battery_updated_at",
+      "charging",
+      "motion",
+      "updated_at",
+      "arrived_at",
+      "place_name",
+      "lat",
+      "lon",
+      "accuracy_m",
+      "speed_mps",
+      "heading",
+      "linkup_count",
+      "trip"
+    ]
+  },
+  "directions": {
+    "request": {
+      "method": "GET",
+      "path": "/f/route",
+      "query": {
+        "from_lat": 51.5072,
+        "from_lon": -0.1276,
+        "to_lat": 51.5152,
+        "to_lon": -0.1322,
+        "mode": "foot"
+      },
+      "route_fields": [
+        "from_lat",
+        "from_lon",
+        "to_lat",
+        "to_lon",
+        "mode"
+      ]
+    },
+    "upstream": {
+      "ok": true,
+      "seconds": 360,
+      "distance_m": 412.0,
+      "line": [
+        [
+          51.5072,
+          -0.1276
+        ],
+        [
+          51.5113,
+          -0.1301
+        ],
+        [
+          51.5152,
+          -0.1322
+        ]
+      ],
+      "steps": [
+        {
+          "text": "Walk north to Soho Square",
+          "street": "Oxford Street",
+          "distance_m": 412,
+          "seconds": 360
+        }
+      ]
+    },
+    "response": {
+      "ok": true,
+      "mode": "foot",
+      "minutes": 6.0,
+      "distance_m": 412.0,
+      "summary": "Foot · 0.4 km",
+      "line": [
+        [
+          51.5072,
+          -0.1276
+        ],
+        [
+          51.5113,
+          -0.1301
+        ],
+        [
+          51.5152,
+          -0.1322
+        ]
+      ],
+      "steps": [
+        {
+          "text": "Walk north to Soho Square",
+          "street": "Oxford Street",
+          "distance_m": 412,
+          "seconds": 360
+        }
+      ]
+    },
+    "route_plan_fields": [
+      "minutes",
+      "distance_m",
+      "summary",
+      "line"
+    ],
+    "outage": {
+      "upstream": {
+        "ok": false,
+        "retryable": true
+      },
+      "response": {
+        "status": 502,
+        "body": {
+          "ok": false,
+          "error": "no route"
+        }
+      }
+    }
+  },
+  "handoff": {
+    "destination": {
+      "lat": 51.5152,
+      "lon": -0.1322,
+      "label": "Soho Square Meetup"
+    },
+    "android_geo_uri": "geo:51.5152,-0.1322?q=51.5152,-0.1322(Soho%20Square%20Meetup)",
+    "ios": [
+      {
+        "name": "Apple Maps",
+        "template": "http://maps.apple.com/?daddr=51.5152,-0.1322&q=Soho%20Square%20Meetup"
+      },
+      {
+        "name": "Citymapper",
+        "template": "citymapper://directions?endcoord=51.5152,-0.1322&endname=Soho%20Square%20Meetup"
+      },
+      {
+        "name": "Google Maps",
+        "template": "https://www.google.com/maps/dir/?api=1&destination=51.5152,-0.1322"
+      }
+    ],
+    "android_fallback": "https://www.google.com/maps/dir/?api=1&destination=51.5152,-0.1322",
+    "web": {
+      "in_app_only": true,
+      "path": "/f/route"
+    },
+    "notes": "Android tries a geo: intent on an external maps app first and falls back to Google Maps web; iOS offers Apple Maps, Citymapper and Google Maps links; web uses the in-app route sheet only."
+  },
+  "revoke": {
+    "leave": {
+      "method": "POST",
+      "path": "/f/leave",
+      "body": {},
+      "response": {
+        "ok": true
+      }
+    },
+    "request": {
+      "method": "GET",
+      "path": "/f/state"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "unknown friend token"
+      }
+    },
+    "client_error": {
+      "web": "Session expired",
+      "web_banner": "Session expired — rejoin the room",
+      "ios": "Session expired — tap to rejoin",
+      "android_transport": "group token rejected (401)",
+      "android_loop": "Room token expired — rejoin the room"
+    },
+    "notes": "leave_room replaces token_hash with a random hash, so the old bearer token can never match again. A revoked token gets the same 401 as an unknown token, distinct from a missing token."
+  },
+  "missing_token": {
+    "request": {
+      "method": "GET",
+      "path": "/f/state"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "missing friend token"
+      }
+    }
+  }
+}

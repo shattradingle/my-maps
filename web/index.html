@@ -3,37 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alderwick map demo (fictional)</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#000000">
+<title>map studio</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/studio.css">
 </head>
 <body>
-<header>
-  <h1>Alderwick <small>fictional map data</small></h1>
-  <div id="stats">loading…</div>
-</header>
-<main>
-  <canvas id="map" width="900" height="600" aria-label="Fictional map canvas"></canvas>
-  <aside>
-    <div class="controls">
-      <button data-filter="all" class="on">all</button>
-      <button data-filter="30">last 30d</button>
-      <button data-filter="sure">sure only</button>
+<div id="studio">
+  <aside id="rail">
+    <div class="brand">
+      <span>map studio</span>
+      <button id="conn" class="conn ok" type="button" title="connection">connected</button>
     </div>
-    <h2>Pins</h2>
-    <ul id="pins"></ul>
-    <h2>Spots</h2>
-    <ul id="spots"></ul>
-    <form id="spot-form">
-      <h2>Add a spot</h2>
-      <label>lat <input name="lat" value="0.040" required></label>
-      <label>lon <input name="lon" value="0.040" required></label>
-      <label>name <input name="name" maxlength="80" placeholder="invented place"></label>
-      <label>note <input name="note" maxlength="400"></label>
-      <button type="submit">save spot</button>
-    </form>
-    <p class="note">Every person, place, coordinate and walk here is invented. No real basemap or tiles are loaded.</p>
+    <div id="banner" hidden></div>
+    <input id="search" type="search" placeholder="search places, people, pins" autocomplete="off">
+    <div id="results" class="list" hidden></div>
+
+    <section>
+      <h2>window <span id="window-label">all time</span></h2>
+      <div id="filters" class="toggles">
+        <button data-days="7">7d</button>
+        <button data-days="30">30d</button>
+        <button data-days="45">45d</button>
+        <button data-days="all" class="on">all</button>
+        <button data-sure="1">sure only</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>layers</h2>
+      <div class="toggles">
+        <button data-layer="pins" class="on">pins</button>
+        <button data-layer="heat">heat</button>
+        <button data-layer="spots" class="on">spots</button>
+        <button data-layer="walks" class="on">walks</button>
+        <button data-layer="fog">fog</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>people <span id="people-count"></span></h2>
+      <ul id="people" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>places <span id="places-count"></span></h2>
+      <ul id="places" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>my spots <span id="spots-count"></span></h2>
+      <ul id="spots" class="list"></ul>
+    </section>
+
+    <footer id="foot"></footer>
   </aside>
-</main>
-<script src="/app.js"></script>
+
+  <main id="map"></main>
+
+  <aside id="panel">
+    <div id="panel-body">
+      <p class="hint">click a pin, a person or a place. right-click the map to drop a spot.</p>
+    </div>
+  </aside>
+</div>
+
+<div id="lightbox" hidden><img alt="pin photo"></div>
+
+<div id="modal" hidden>
+  <form id="spot-form">
+    <h3>new spot</h3>
+    <label>name <input id="spot-name" maxlength="80" autocomplete="off"></label>
+    <label>note <textarea id="spot-note" maxlength="400"></textarea></label>
+    <div class="actions">
+      <button type="submit">save spot</button>
+      <button type="button" id="spot-cancel" class="dim">cancel</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="/vendor/maplibre-gl.js"></script>
+<script src="/net.js"></script>
+<script src="/route.js"></script>
+<script src="/studio.js"></script>
+<script src="/cards.js"></script>
+<script src="/fog.js"></script>
+<script src="/search.js"></script>
 </body>
 </html>

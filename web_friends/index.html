@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Maps">
+  <meta name="theme-color" content="#07080A">
+  <title>Maps</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/f/app/icon.png">
+  <link rel="icon" type="image/png" href="/f/app/icon.png">
+  <link rel="stylesheet" href="/f/app/maplibre-gl.css">
+  <link rel="stylesheet" href="/f/app/app.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Join screen -->
+  <div id="join-screen" class="join-screen hidden">
+    <div class="join-card">
+      <div class="join-brand">
+        <img src="/f/app/icon.png" alt="Maps" class="join-icon">
+        <div>
+          <h1>Maps</h1>
+          <p class="muted">live group map · london</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="join-code">INVITE CODE</label>
+      <input id="join-code" class="input mono" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Invite code">
+
+      <div class="row-2">
+        <div>
+          <label class="field-label" for="join-name">YOUR NAME</label>
+          <input id="join-name" class="input" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div class="emoji-col">
+          <label class="field-label" for="join-emoji">EMOJI</label>
+          <input id="join-emoji" class="input center" type="text" value="👋" maxlength="16">
+        </div>
+      </div>
+
+      <div id="emoji-picks" class="pill-row"></div>
+
+      <label class="field-label">COLOUR</label>
+      <div id="color-picks" class="swatch-row"></div>
+
+      <button id="join-btn" class="btn primary" type="button">Join room</button>
+      <div id="join-error" class="error-text hidden"></div>
+      <p id="a2hs-hint" class="a2hs-hint hidden">Tip: tap <strong>Share → Add to Home Screen</strong> in Safari for full-screen.</p>
+    </div>
+  </div>
+
+  <!-- Map HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="top-stack">
+      <div class="top-bar">
+        <button id="btn-search" class="glass-pill search-pill" type="button">
+          <span class="pill-icon">⌕</span>
+          <span id="search-label" class="muted">Search London…</span>
+        </button>
+        <button id="btn-room" class="glass-pill room-pill" type="button">
+          <span id="room-dot" class="dot live"></span>
+          <span id="room-name">Room</span>
+          <span id="room-count" class="count-badge">0</span>
+        </button>
+      </div>
+
+      <div class="chip-rail">
+        <button id="btn-ghost" class="chip" type="button">Ghost</button>
+        <button id="btn-fit" class="chip" type="button">Fit all</button>
+        <button id="btn-locate" class="chip" type="button">Locate</button>
+        <button id="btn-checkin" class="chip spot" type="button">Check in</button>
+        <button id="btn-spots" class="chip" type="button">Spots</button>
+        <button id="btn-halfway" class="chip" type="button">Halfway</button>
+        <button id="btn-places" class="chip" type="button">Places</button>
+      </div>
+
+      <div id="freshness-banner" class="freshness-banner hidden" role="status" aria-live="polite"></div>
+      <div id="notice-banner" class="notice-banner hidden"></div>
+      <div id="bump-banner" class="bump-banner hidden"></div>
+      <div id="route-pill" class="route-pill hidden"></div>
+    </div>
+
+    <div class="bottom-stack">
+      <div id="member-strip" class="member-strip"></div>
+    </div>
+  </div>
+
+  <!-- Modal / Sheet -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-titles">
+        <div id="sheet-title" class="sheet-title"></div>
+        <div id="sheet-sub" class="sheet-sub"></div>
+      </div>
+      <button id="sheet-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+
+  <script src="/f/app/maplibre-gl.js"></script>
+  <script src="/f/app/place_sheet.js"></script>
+  <script src="/f/app/app.js"></script>
+</body>
+</html>

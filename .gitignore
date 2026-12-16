@@ -12,3 +12,11 @@ dist/
 *.db
 .coverage
 mymaps-data/
+
+build/
+.venv/
+*.db*
+*.pem
+node_modules/
+.env*
+.gradle/
