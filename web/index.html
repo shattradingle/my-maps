@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alderwick map demo (fictional)</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Alderwick <small>fictional map data</small></h1>
+  <div id="stats">loading…</div>
+</header>
+<main>
+  <canvas id="map" width="900" height="600" aria-label="Fictional map canvas"></canvas>
+  <aside>
+    <div class="controls">
+      <button data-filter="all" class="on">all</button>
+      <button data-filter="30">last 30d</button>
+      <button data-filter="sure">sure only</button>
+    </div>
+    <h2>Pins</h2>
+    <ul id="pins"></ul>
+    <h2>Spots</h2>
+    <ul id="spots"></ul>
+    <form id="spot-form">
+      <h2>Add a spot</h2>
+      <label>lat <input name="lat" value="0.040" required></label>
+      <label>lon <input name="lon" value="0.040" required></label>
+      <label>name <input name="name" maxlength="80" placeholder="invented place"></label>
+      <label>note <input name="note" maxlength="400"></label>
+      <button type="submit">save spot</button>
+    </form>
+    <p class="note">Every person, place, coordinate and walk here is invented. No real basemap or tiles are loaded.</p>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
